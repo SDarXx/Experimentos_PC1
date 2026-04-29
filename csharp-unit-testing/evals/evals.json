@@ -1,0 +1,50 @@
+{
+  "skill_name": "csharp-unit-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Necesito pruebas unitarias para esta calculadora simple. Está en la carpeta SimpleMath/. Crea un proyecto de pruebas con xUnit y escribe pruebas para los métodos Add, Subtract, Multiply y Divide. Incluye pruebas para casos edge como division por cero.",
+      "expected_output": "Un proyecto de pruebas xUnit con tests para todas las operaciones de Calculator, incluyendo pruebas de excepciones para division por cero y valores limite.",
+      "files": ["evals/files/SimpleMath/SimpleMath.csproj", "evals/files/SimpleMath/Calculator.cs"],
+      "expectations": [
+        "Se crea un proyecto de prueba xUnit o se usa uno existente",
+        "El proyecto de prueba referencia al proyecto SimpleMath",
+        "Hay pruebas para Add, Subtract, Multiply y Divide",
+        "Se incluye una prueba que verifica que Divide lanza ArgumentException al dividir por cero",
+        "Las pruebas siguen el patron Arrange-Act-Assert",
+        "Los nombres de las pruebas siguen la convencion MethodName_Scenario_ExpectedBehavior",
+        "Las pruebas se ejecutan exitosamente con dotnet test"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a UserService that depends on IRepository<User>. I need unit tests using mocks. The files are in SimpleMath/. Use Moq for mocking and test CreateUser, GetUser, and DeactivateUser.",
+      "expected_output": "Test project with mocked repository tests for UserService covering creation validation, retrieval, and deactivation scenarios.",
+      "files": ["evals/files/SimpleMath/SimpleMath.csproj", "evals/files/SimpleMath/UserService.cs"],
+      "expectations": [
+        "Se usa Moq para mockear IRepository<User>",
+        "Hay pruebas para CreateUser con nombre y email validos",
+        "Hay pruebas que verifican que CreateUser lanza excepcion con nombre vacio",
+        "Hay pruebas que verifican que CreateUser lanza excepcion con email invalido",
+        "Hay pruebas para GetUser cuando el usuario existe y cuando no existe",
+        "Hay pruebas para DeactivateUser",
+        "Se verifica que los metodos del mock son llamados correctamente con Verify",
+        "Las pruebas async usan async Task como tipo de retorno"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Tengo estos archivos de un proyecto C# en SimpleMath/. Necesito que escribas pruebas unitarias usando [Theory] con [InlineData] para probar multiples inputs en el metodo Average de Calculator. Tambien agrega code coverage al proyecto.",
+      "expected_output": "Tests con Theory e InlineData para el metodo Average, y configuracion de code coverage con coverlet.",
+      "files": ["evals/files/SimpleMath/SimpleMath.csproj", "evals/files/SimpleMath/Calculator.cs"],
+      "expectations": [
+        "Se usa [Theory] con [InlineData] para probar Average con multiples inputs",
+        "Se incluye un caso de prueba para collection vacia que lanza excepcion",
+        "Se incluye un caso de prueba para null que lanza excepcion",
+        "Se agrega el paquete coverlet.collector al proyecto de pruebas",
+        "Se ejecutan las pruebas con coleccion de coverage",
+        "Los nombres de las pruebas son descriptivos"
+      ]
+    }
+  ]
+}
